@@ -14,3 +14,10 @@ As many other people do it, I'll use nginx as a reverse proxy. nginx will do the
 
 Then nginx will forward the communication to the "real" target, for example the node process or the RaspAP configuration.
 
+## Certificate
+
+I created a CA and certificate as described on [StackExchange](https://stackoverflow.com/questions/59738140/why-is-firefox-not-trusting-my-self-signed-certificate#77009337), with the exception that I did not do step (adding the CA's root certificate to Firefox's storage). Instead I manually created the "security exception" by explicitly allowing the server's certificate.
+
+It has the (quite subtle) difference that my browser won't automatically accept other certificates of my own CA, so noone can create fake certificates for me by stealing my CA's keys.
+
+## Setup
