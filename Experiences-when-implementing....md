@@ -21,3 +21,12 @@ I created a CA and certificate as described on [StackExchange](https://stackover
 It has the (quite subtle) difference that my browser won't automatically accept other certificates of my own CA, so noone can create fake certificates for me by stealing my CA's keys.
 
 ## Setup
+
+Using the nginx default site as basis.
+
+ * Changing the http port to 8080, to avoid collision with the lighttp-server of RaspAP
+ * Uncomment the listen lines for SSL
+ * Adding the ssl_certificate and ssl_certificate_key entries, pointing to the server certificate's files created above
+ * Adding forward for the tank node server: `location /rasptank { proxy_pass http://localhost:3000; }`
+ * Maybe adding forward for RaspAP: `location /raspap { proxy_pass http://localhost:80; }`. _This is a bit more complicated because RaspAP seems to use host relative paths..._
+
