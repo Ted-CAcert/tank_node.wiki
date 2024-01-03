@@ -1,4 +1,20 @@
-# RaspAP
+# Goals
+
+The goal was to implement a solution where the rasptank can be deployed like an RC car: power on the rasptank, use a browser on a smartphone or a (maybe customized) [Steam Deck](https://en.wikipedia.org/wiki/Steam_Deck) as your control device and get going.
+
+The control device should be as generic as possible. A browser on a smartphone should be enough, but of course it should also be possible to use a game pad controller with a joystick.
+
+There should be no requirements for other external infrastructure like a WLAN or mobile internet.
+
+## Design Decisions
+
+To keep requirements on the control device low, the WLAN hotspot will be implemented in the rasptank.
+
+Since JavaScript will be needed for the browser frontend anyway, the backend will be implemented as a node.js service. OK, I also wanted to get some training with node.js since I need it in other projects. ;-)
+
+# Modules
+
+## RaspAP
 
 Executing the Quick Start installer from [RaspAP](https://raspap.com/) worked like a charm! I followed the default decisions, though probably most of the sub modules do not really make much sense for this application.
 
@@ -8,19 +24,19 @@ The module configures the "first" (?) WLAN adapter as AP/Hotspot as described on
 
 The module also implements DHCP and offers to configure the interesting DHCP settings, like DNS server address and static shares, on its configuration web page. By default this configuration page uses unencrypted HTTP on port 80, though the project page also claims to support certificates for HTTPS connections. 
 
-# nginx
+## nginx
 
 As many other people do it, I'll use nginx as a reverse proxy. nginx will do the TLS-communication with the client's browser, so there's only one place to manage keys and certificates.
 
 Then nginx will forward the communication to the "real" target, for example the node process or the RaspAP configuration.
 
-## Certificate
+### Certificate
 
 I created a CA and certificate as described on [StackExchange](https://stackoverflow.com/questions/59738140/why-is-firefox-not-trusting-my-self-signed-certificate#77009337), with the exception that I did not do step (adding the CA's root certificate to Firefox's storage). Instead I manually created the "security exception" by explicitly allowing the server's certificate.
 
 It has the (quite subtle) difference that my browser won't automatically accept other certificates of my own CA, so noone can create fake certificates for me by stealing my CA's keys.
 
-## Setup
+### Setup
 
 Using the nginx default site as basis.
 
