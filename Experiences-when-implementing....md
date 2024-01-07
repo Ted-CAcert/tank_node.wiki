@@ -42,9 +42,12 @@ The name lookup can be achieved using the [.local internet domain](https://en.wi
 
 Using the nginx default site as basis.
 
- * Changing the http port to 8080, to avoid collision with the lighttp-server of RaspAP
+ * Changing the http port to 8080, to avoid collision with the lighttp-server of RaspAP. _Probably the Non-secure server is not seeded at all, but let's have it there..._
  * Uncomment the listen lines for SSL
  * Adding the ssl_certificate and ssl_certificate_key entries, pointing to the server certificate's files created above
- * Adding forward for the tank node server: `location /rasptank { proxy_pass http://localhost:3000; }`
+ * Adding forward for the tank node server: `location /rasptank/control { proxy_pass http://localhost:3000; }`
  * Maybe adding forward for RaspAP: `location /raspap { proxy_pass http://localhost:80; }`. _This is a bit more complicated because RaspAP seems to use host relative paths..._
-
+ * For serving files directly a directory structure is created below nginx's root directory (/var/www/html in my case):
+   * rasptank to put all of it into one directory
+   * rasptank/data as the directory where the node process writes data files for downloads. _Since my node process runs as root for esier access to hardware functions, ownership and access rights should not be relevant._
+   * rasptank/ui as a softlink to the frontend directory of the repository. In my case this is created by `sudo ln -s /home/pi/Development/tank_node/frontend/ ui`
