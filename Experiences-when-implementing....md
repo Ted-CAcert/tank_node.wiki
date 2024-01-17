@@ -36,13 +36,13 @@ I created a CA and certificate as described on [StackExchange](https://stackover
 
 It has the (quite subtle) difference that my browser won't automatically accept other certificates of my own CA, so noone can create fake certificates for me by stealing my CA's keys.
 
-The name lookup can be achieved using the [.local internet domain](https://en.wikipedia.org/wiki/.local), so in my case rasptank01.local resolves to its (IPv4) IP address on my laptop when the laptop is connected to the RaspAP hotspot. Therefor this name should be include in the certificate as one of the Subject Alt Names.  
+The name lookup can be achieved using the [.local internet domain](https://en.wikipedia.org/wiki/.local), so in my case rasptank01.local resolves to its (IPv4) IP address on my laptop when the laptop is connected to the RaspAP hotspot. Therefor this name should be included in the certificate as one of the Subject Alt Names.  
 
 ### Setup
 
 Using the nginx default site as basis.
 
- * Changing the http port to 8080, to avoid collision with the lighttp-server of RaspAP. _Probably the Non-secure server is not seeded at all, but let's have it there..._
+ * Changing the http port to 8080, to avoid collision with the lighttp-server of RaspAP. _Probably the Non-secure server is not needed at all, but let's have it there for the moment..._
  * Uncomment the listen lines for SSL
  * Adding the ssl_certificate and ssl_certificate_key entries, pointing to the server certificate's files created above
  * Adding forward for the tank node server: `location /rasptank/control { proxy_pass http://localhost:3000; }`
