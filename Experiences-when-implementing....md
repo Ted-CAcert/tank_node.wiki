@@ -51,3 +51,10 @@ Using the nginx default site as basis.
    * rasptank to put all of it into one directory
    * rasptank/data as the directory where the node process writes data files for downloads. _Since my node process runs as root for esier access to hardware functions, ownership and access rights should not be relevant._
    * rasptank/ui as a softlink to the frontend directory of the repository. In my case this is created by `sudo ln -s /home/pi/Development/tank_node/frontend/ ui`
+
+## Gamepads
+
+I'm using two gamepads, one "0e6f-02a7-PDP Xbox One Controller" and a cheap "0079-0006-Microntek              USB Joystick          ".
+
+The big advantage of the Xbox controller is that its left and right button are analog axis with are at -1 when not pressed, so allowing the full range of the button to carefully set the speed. The Microntec only has joystick axis, starting at 0 when unused.
+
