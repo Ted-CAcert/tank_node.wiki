@@ -58,3 +58,31 @@ I'm using two gamepads, one "0e6f-02a7-PDP Xbox One Controller" and a cheap "007
 
 The big advantage of the Xbox controller is that its left and right button are analog axis with are at -1 when not pressed, so allowing the full range of the button to carefully set the speed. The Microntec only has joystick axis, starting at 0 when unused.
 
+(The big disadvantage of the Xbox controller: It is a very old controller and some buttons do not work correctly anymore...)
+
+# Status / ToDo
+
+Current status at commit e217bf0195b636c66f1cbd1edafd09e8a2fd9217: 
+
+The rasptank can be steered with both controllers, though usability is not yet ideal.
+
+Xbox controller uses these controls:
+
+* Right Trigger (RT) for forward movement, with quite good control over speed.
+* Right Button (RB) for backward movement, one speed fits all. In fact, backward movement is a kind of emergency measure, since you cannot see what's behind you...
+* Left joystick to move left/right. Control over turning speed is quite rough
+* Left Button (LB) to switch on lights
+
+## Problems
+
+* Turning speed (that is: pulse width setting for the motors when turning) is limited in the code, which sometimes prevents turning in "difficult terrain". Just remove this.
+* Range of the Raspi AP is not really satisfying, walls within my flat severely limit the activity radius
+* Camera image is updated not often enough. Though this is a good training for steering the rasptank on the moon (with around 2 seconds signal run time) it makes some things unnecessary difficult in local conditions. :-)
+
+## ToDos
+
+* Use an USB WLAN adaprer to connect to a "proper" WLAN, if one is present.
+* Add a control mode there the left joystick only defines the "direction" of movement and right trigger defines the speed.
+* Add a method (button) to "manually" refresh the camera image.
+* Allow to pan the camera up (and back down)
+* Add a loudspeaker and controls so the rasptank can play R2D2 sounds to interact with intelligent life found in its vicinity. ;-)
